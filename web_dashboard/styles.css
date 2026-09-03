@@ -1,0 +1,498 @@
+/* Dynamic Design System & Aesthetics for HAR Deep Learning */
+
+:root {
+    --bg-dark: #0a0c10;
+    --bg-card: rgba(18, 22, 31, 0.75);
+    --border-card: rgba(255, 255, 255, 0.08);
+    --accent-blue: #00d2ff;
+    --accent-purple: #9d4edd;
+    --accent-green: #00e676;
+    --accent-orange: #ff9100;
+    --accent-red: #ff1744;
+    --text-main: #f0f4f8;
+    --text-muted: #8a99ad;
+    --font-primary: 'Inter', sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 210, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(157, 78, 221, 0.08) 0%, transparent 40%);
+    color: var(--text-main);
+    font-family: var(--font-primary);
+    min-height: 100vh;
+    padding: 1.5rem;
+    overflow-x: hidden;
+}
+
+.app-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Header Navbar */
+.app-header {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 1.2rem 1.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+}
+
+.brand-text h1 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.sub-badge {
+    font-size: 0.8rem;
+    color: var(--accent-blue);
+    font-weight: 500;
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: rgba(0, 210, 255, 0.05);
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 10px var(--accent-green);
+}
+
+.live-pulse {
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(0, 230, 118, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
+}
+
+.status-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-green);
+}
+
+.frequency-tag {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-left: 1px solid var(--border-card);
+    padding-left: 0.8rem;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr 340px;
+    gap: 1.5rem;
+}
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.panel-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.panel-header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-main);
+}
+
+.panel-header .hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Activity Selector Buttons */
+.activity-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+}
+
+.act-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    padding: 0.8rem 0.6rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.act-btn i {
+    font-size: 1.2rem;
+}
+
+.act-btn span {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.act-btn:hover {
+    background: rgba(0, 210, 255, 0.08);
+    border-color: rgba(0, 210, 255, 0.4);
+    color: var(--accent-blue);
+    transform: translateY(-2px);
+}
+
+.act-btn.active {
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.2), rgba(157, 78, 221, 0.2));
+    border-color: var(--accent-blue);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.2);
+}
+
+/* Prediction Card */
+.prediction-card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(0, 210, 255, 0.3);
+    border-radius: 16px;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.pred-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.label-tiny {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.8px;
+}
+
+.latency-tag {
+    font-size: 0.7rem;
+    color: var(--accent-green);
+    font-weight: 600;
+}
+
+.predicted-act-name {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    text-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+}
+
+.confidence-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.conf-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+}
+
+.progress-bar-bg {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+/* Class Probability List */
+.probabilities-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.prob-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.prob-label {
+    color: var(--text-muted);
+}
+
+.prob-val {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Oscilloscope Canvas & Signal Panel */
+.signal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.3rem;
+}
+
+.leg {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+}
+
+.leg-acc-x { background: rgba(255, 23, 68, 0.2); color: #ff1744; }
+.leg-acc-y { background: rgba(0, 230, 118, 0.2); color: #00e676; }
+.leg-acc-z { background: rgba(0, 210, 255, 0.2); color: #00d2ff; }
+.leg-gyro-x { background: rgba(255, 145, 0, 0.2); color: #ff9100; }
+.leg-gyro-y { background: rgba(157, 78, 221, 0.2); color: #9d4edd; }
+.leg-gyro-z { background: rgba(255, 235, 59, 0.2); color: #ffeb3b; }
+
+.canvas-wrapper {
+    background: #06070a;
+    border: 1px solid var(--border-card);
+    border-radius: 14px;
+    padding: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.sensor-readout-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+}
+
+.readout-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    padding: 0.6rem 0.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.r-label {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+}
+
+.r-val {
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+}
+
+/* Metrics & Architecture Panel */
+.arch-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.arch-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.a-title {
+    color: var(--text-muted);
+}
+
+.a-desc {
+    font-weight: 600;
+}
+
+.highlight-green { color: var(--accent-green); }
+.highlight-purple { color: var(--accent-purple); }
+
+/* Confusion Matrix Grid */
+.cm-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.cm-section h3 {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.cm-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+    background: #040507;
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border-card);
+}
+
+.cm-cell {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Export Box */
+.export-box {
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.08), rgba(157, 78, 221, 0.08));
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    border-radius: 14px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.export-box h3 {
+    font-size: 0.9rem;
+    color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.export-box p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.btn-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.dl-btn {
+    flex: 1;
+    background: var(--accent-blue);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: all 0.2s ease;
+}
+
+.dl-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+.dl-btn.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border: 1px solid var(--border-card);
+}
+
+.dl-btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+}

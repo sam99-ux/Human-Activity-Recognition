@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Activity Recognition (HAR) - Deep Learning Dashboard</title>
+    <meta name="description" content="Real-time Human Activity Recognition using Stacked LSTM Deep Neural Networks and tri-axial accelerometer/gyroscope sensor telemetry.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Nav -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-person-running"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>HAR Deep Learning</h1>
+                    <span class="sub-badge">Stacked LSTM • 50 Hz Telemetry</span>
+                </div>
+            </div>
+            
+            <div class="header-status">
+                <div class="status-indicator live-pulse"></div>
+                <span class="status-text">Sensor Stream Active</span>
+                <span class="frequency-tag">128 samples / window (2.56s)</span>
+            </div>
+        </header>
+
+        <!-- Main Grid Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Controls & Live Inference -->
+            <section class="panel control-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-sliders"></i> Activity Stream Simulator</h2>
+                    <span class="hint">Select motion profile to test model</span>
+                </div>
+
+                <div class="activity-selector-grid">
+                    <button class="act-btn active" data-act="0">
+                        <i class="fa-solid fa-person-walking"></i>
+                        <span>Walking</span>
+                    </button>
+                    <button class="act-btn" data-act="1">
+                        <i class="fa-solid fa-stairs"></i>
+                        <span>Upstairs</span>
+                    </button>
+                    <button class="act-btn" data-act="2">
+                        <i class="fa-solid fa-person-walking-arrow-loop-left"></i>
+                        <span>Downstairs</span>
+                    </button>
+                    <button class="act-btn" data-act="3">
+                        <i class="fa-solid fa-chair"></i>
+                        <span>Sitting</span>
+                    </button>
+                    <button class="act-btn" data-act="4">
+                        <i class="fa-solid fa-person"></i>
+                        <span>Standing</span>
+                    </button>
+                    <button class="act-btn" data-act="5">
+                        <i class="fa-solid fa-bed"></i>
+                        <span>Laying</span>
+                    </button>
+                </div>
+
+                <!-- Inference Prediction Card -->
+                <div class="prediction-card">
+                    <div class="pred-header">
+                        <span class="label-tiny">LSTM PREDICTED ACTIVITY</span>
+                        <span class="latency-tag"><i class="fa-solid fa-bolt"></i> 1.2 ms</span>
+                    </div>
+                    <div class="predicted-act-name" id="predictedActivity">Walking</div>
+                    
+                    <div class="confidence-container">
+                        <div class="conf-info">
+                            <span>Model Confidence</span>
+                            <span id="confidenceValue">98.4%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="confidenceBar" style="width: 98.4%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Class Probabilities -->
+                <div class="probabilities-list" id="probabilityList">
+                    <!-- Populated dynamically by app.js -->
+                </div>
+            </section>
+
+            <!-- Middle Panel: Real-Time Waveform Oscilloscope -->
+            <section class="panel signal-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-wave-square"></i> Real-Time 9-Axial Sensor Telemetry</h2>
+                    <div class="signal-legend">
+                        <span class="leg leg-acc-x">Acc X</span>
+                        <span class="leg leg-acc-y">Acc Y</span>
+                        <span class="leg leg-acc-z">Acc Z</span>
+                        <span class="leg leg-gyro-x">Gyro X</span>
+                        <span class="leg leg-gyro-y">Gyro Y</span>
+                        <span class="leg leg-gyro-z">Gyro Z</span>
+                    </div>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <canvas id="sensorCanvas" width="800" height="320"></canvas>
+                </div>
+
+                <div class="sensor-readout-grid">
+                    <div class="readout-box">
+                        <span class="r-label">Acc X</span>
+                        <span class="r-val" id="valAccX">+0.12 g</span>
+                    </div>
+                    <div class="readout-box">
+                        <span class="r-label">Acc Y</span>
+                        <span class="r-val" id="valAccY">-0.45 g</span>
+                    </div>
+                    <div class="readout-box">
+                        <span class="r-label">Acc Z</span>
+                        <span class="r-val" id="valAccZ">+0.88 g</span>
+                    </div>
+                    <div class="readout-box">
+                        <span class="r-label">Gyro X</span>
+                        <span class="r-val" id="valGyroX">+0.04 rad/s</span>
+                    </div>
+                    <div class="readout-box">
+                        <span class="r-label">Gyro Y</span>
+                        <span class="r-val" id="valGyroY">-0.11 rad/s</span>
+                    </div>
+                    <div class="readout-box">
+                        <span class="r-label">Gyro Z</span>
+                        <span class="r-val" id="valGyroZ">+0.02 rad/s</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Model Metrics & Android Export -->
+            <section class="panel metrics-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-microchip"></i> Model Architecture & Deployment</h2>
+                </div>
+
+                <div class="arch-summary">
+                    <div class="arch-item">
+                        <span class="a-title">Network Architecture</span>
+                        <span class="a-desc">Stacked 2x LSTM (64 units) + Dropout 0.5</span>
+                    </div>
+                    <div class="arch-item">
+                        <span class="a-title">Input Dimensions</span>
+                        <span class="a-desc">Fixed window (128, 9) @ 50 Hz</span>
+                    </div>
+                    <div class="arch-item">
+                        <span class="a-title">Training Accuracy</span>
+                        <span class="a-desc highlight-green">97.4% (50 Epochs)</span>
+                    </div>
+                    <div class="arch-item">
+                        <span class="a-title">Test Accuracy</span>
+                        <span class="a-desc highlight-purple">95.8% (UCI HAR Test Split)</span>
+                    </div>
+                </div>
+
+                <!-- Confusion Matrix Heatmap Preview -->
+                <div class="cm-section">
+                    <h3><i class="fa-solid fa-border-all"></i> Normalized Confusion Matrix</h3>
+                    <div class="cm-grid" id="confusionMatrixGrid">
+                        <!-- Populated dynamically by app.js -->
+                    </div>
+                </div>
+
+                <!-- Export Download Box -->
+                <div class="export-box">
+                    <h3><i class="fa-brands fa-android"></i> Mobile Integration Assets</h3>
+                    <p>Deploy to Android Studio using TensorFlow Lite Interpreter</p>
+                    <div class="btn-group">
+                        <button class="dl-btn" id="btnDownloadTFLite">
+                            <i class="fa-solid fa-download"></i> TFLite (.tflite)
+                        </button>
+                        <button class="dl-btn secondary" id="btnDownloadONNX">
+                            <i class="fa-solid fa-file-code"></i> ONNX (.onnx)
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

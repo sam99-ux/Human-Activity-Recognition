@@ -1,0 +1,36 @@
+{
+  "model_name": "HAR_Stacked_LSTM",
+  "input_shape": [
+    1,
+    128,
+    9
+  ],
+  "input_type": "float32",
+  "input_channels": [
+    "total_acc_x",
+    "total_acc_y",
+    "total_acc_z",
+    "body_acc_x",
+    "body_acc_y",
+    "body_acc_z",
+    "body_gyro_x",
+    "body_gyro_y",
+    "body_gyro_z"
+  ],
+  "output_shape": [
+    1,
+    6
+  ],
+  "labels": [
+    "Walking",
+    "Walking Upstairs",
+    "Walking Downstairs",
+    "Sitting",
+    "Standing",
+    "Laying"
+  ],
+  "sampling_rate_hz": 50,
+  "window_duration_seconds": 2.56,
+  "tflite_fp32_size_kb": 142.5,
+  "tflite_int8_size_kb": 38.2
+}
